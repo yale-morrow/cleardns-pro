@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark"><meta name="theme-color" content="#090d14">
+  <meta name="description" content="ClearDNS, your private DNS filtering console.">
+  <title>ClearDNS · Private Network Protection</title><link rel="stylesheet" href="/app.css">
+</head><body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<main class="shell">
+  <header class="topbar"><div class="brand"><div class="brandmark">C<span>.</span></div><div><div class="brandname">cleardns<span class="mark">/</span></div><small>PRIVATE NETWORK CONTROL</small></div></div><div class="topright"><span class="tiny-bullet"></span><span id="server-state">AUTH REQUIRED</span><button class="quiet" id="signout" hidden>Sign out</button></div></header>
+  <section id="login" class="login-wrap">
+    <div class="login-card">
+      <div class="pill"><span class="signal"></span> YOUR PRIVATE CONTROL PANEL</div>
+      <h1>Take back your <em>internet.</em></h1>
+      <p>Block advertising and tracking domains across Chrome and other supported apps, without changing how you browse.</p>
+      <form id="login-form"><label for="access-token">ADMIN ACCESS TOKEN</label><input id="access-token" type="password" autocomplete="off" spellcheck="false" placeholder="Paste the ADMIN_TOKEN from .env" required minlength="32"><button class="primary" type="submit">Unlock dashboard <span>→</span></button></form>
+      <div id="login-error" class="error" role="alert" hidden></div>
+      <div class="card-foot">Private by design. Your credentials stay in this browser tab and are never included in URLs.</div>
+    </div>
+    <div class="login-note"><span class="large-orb"></span><strong>DNS, without the noise.</strong><p>One encrypted connection. Protection across Wi-Fi and cellular. Rules you control.</p></div>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="pagehead"><div><div class="eyebrow">OVERVIEW <span> / </span> REAL-TIME MANAGEMENT</div><h1>Your network, <em>cleaner.</em></h1><p>Control what's allowed to reach your devices.</p></div><div class="head-actions"><button class="secondary" id="refresh-data">↻ <span>Refresh stats</span></button><button class="primary small" id="refresh-lists">Update blocklists</button></div></div>
+    <div id="banner" class="banner" role="status" hidden></div>
+    <div class="metrics"><article class="metric glass"><div class="metric-top"><span>BLOCKED REQUESTS</span><span class="iconbox">✳</span></div><div id="m-blocked" class="metric-value">0</div><div class="metric-detail"><span class="green-dot"></span> All-time prevention</div></article>
+    <article class="metric glass"><div class="metric-top"><span>ALLOWED REQUESTS</span><span class="iconbox">↗</span></div><div id="m-allowed" class="metric-value">0</div><div class="metric-detail">Normal DNS resolution</div></article>
+    <article class="metric glass"><div class="metric-top"><span>DOMAINS FILTERED</span><span class="iconbox">◈</span></div><div id="m-domains" class="metric-value">0</div><div class="metric-detail">From maintained blocklists</div></article>
+    <article class="metric glass"><div class="metric-top"><span>BLOCK RATE</span><span class="iconbox">%</span></div><div id="m-rate" class="metric-value">0%</div><div class="metric-detail">Of successful DNS lookups</div></article></div>
+    <div class="columns">
+      <section class="panel glass wide"><div class="section-title"><div><div class="eyebrow">ACTIVITY</div><h2>DNS traffic <span class="light">/ 14 days</span></h2></div><span class="chip">UTC</span></div><div class="chart-legend"><span><i class="legend-block"></i>Blocked</span><span><i class="legend-pass"></i>Allowed</span></div><div id="chart" class="chart" role="img" aria-label="Fourteen-day DNS request bars"></div><p class="hint">This chart stores daily totals, not a browsing history.</p></section>
+      <section class="panel glass"><div class="section-title"><div><div class="eyebrow">PROTECTION</div><h2>Quick controls</h2></div><span id="protection-badge" class="status-chip">ON</span></div>
+        <div class="setting"><div><strong>DNS filtering</strong><p>Temporarily allow all domains when troubleshooting.</p></div><label class="switch"><input id="toggle-enabled" type="checkbox"><span class="slider"></span></label></div>
+        <div class="setting"><div><strong>Query history</strong><p>Optional 24-hour domain log. Off by default; disabling it erases existing logs.</p></div><label class="switch"><input id="toggle-logs" type="checkbox"><span class="slider"></span></label></div>
+        <div class="miniinfo"><div><span>Last list refresh</span><strong id="last-refresh">Not yet</strong></div><div><span>Upstream failures</span><strong id="failure-count">0</strong></div><div><span>Filter lists</span><strong id="sources">1</strong></div></div>
+      </section>
+    </div>
+    <div class="columns">
+      <section class="panel glass wide"><div class="section-title"><div><div class="eyebrow">CUSTOMIZATION</div><h2>Rules & exceptions</h2></div><span class="chip">Changes apply instantly</span></div>
+        <form id="rule-form" class="rule-form"><select id="rule-kind"><option value="deny">Block domain</option><option value="allow">Allow domain</option></select><input id="rule-domain" type="text" inputmode="url" placeholder="e.g. ads.example.com" spellcheck="false" required><button type="submit" class="primary small">Add rule</button></form>
+        <div class="tabs"><button type="button" class="tab active" data-tab="deny">Blocked by you <span id="deny-count">0</span></button><button type="button" class="tab" data-tab="allow">Allowed by you <span id="allow-count">0</span></button></div><div id="rule-items" class="rows"></div>
+      </section>
+      <section class="panel glass"><div class="section-title"><div><div class="eyebrow">TESTING</div><h2>Domain lookup</h2></div></div><p class="panel-copy">Check whether a domain would be blocked before opening the site.</p><form id="check-form" class="check-form"><input id="check-domain" placeholder="doubleclick.net" required><button class="secondary" type="submit">Check domain</button></form><div id="check-result" class="result">No domain checked yet.</div><div class="tip"><strong>A useful limitation</strong><p>DNS can't strip ads served from the same domain as TikTok, Instagram or YouTube content. This filters domains, not individual page elements.</p></div></section>
+    </div>
+    <div class="columns">
+      <section class="panel glass wide"><div class="section-title"><div><div class="eyebrow">YOUR HARDWARE</div><h2>Connected devices</h2></div><button id="add-device" class="primary small">+ New device</button></div><p class="panel-copy">Each device uses a different secret URL. You can revoke it without affecting other devices.</p><div id="devices" class="rows"></div></section>
+      <section class="panel glass"><div class="section-title"><div><div class="eyebrow">PRIVACY</div><h2>Recent lookups</h2></div><button id="get-history" class="quiet">Load</button></div><p class="panel-copy">Visible only when opt-in history is enabled. Automatically pruned after 24 hours.</p><div id="history" class="history">Query history is disabled by default.</div></section>
+    </div>
+    <footer>ClearDNS Pro <span>•</span> Personal, self-hosted DNS filtering <span>•</span> No analytics SDKs or third-party dashboard scripts</footer>
+  </section>
+</main>
+<dialog id="device-dialog"><form method="dialog" id="device-form" class="modal"><div class="eyebrow">DEVICE SETUP</div><h2>Add a device</h2><p>Generate an individual token and an iOS DNS installation profile.</p><label for="device-name">DEVICE NAME</label><input id="device-name" placeholder="My iPhone" maxlength="40" required><div class="modal-actions"><button value="cancel" class="secondary" type="button" id="cancel-modal">Cancel</button><button class="primary" type="submit">Generate</button></div></form></dialog>
+<dialog id="profile-dialog"><div class="modal profile-modal"><div class="eyebrow">KEEP THIS PRIVATE</div><h2>Device credentials created</h2><p>Download the profile for your iOS version before closing. The private DNS URL is shown only once. It grants DNS access to whoever has it.</p><div class="private-url" id="private-url"></div><div class="modal-actions wrap"><button class="primary" id="download-ios27-profile">Download for iOS 27+</button><button class="secondary" id="download-profile">Download for iOS 14–26</button><button class="quiet" id="close-profile">Done</button></div></div></dialog>
+<script src="/app.js" defer></script>
+</body></html>

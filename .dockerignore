@@ -1,0 +1,11 @@
+.env
+.venv
+.git
+secrets
+__pycache__
+.pytest_cache
+tests
+data
+*.zip
+*.mobileconfig
+*.sqlite3*

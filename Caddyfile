@@ -1,0 +1,30 @@
+{
+	log {
+		# Request errors can include the credential path and the DNS question.
+		exclude http.log.error http.handlers.reverse_proxy
+	}
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 10s
+		}
+	}
+}
+
+{$DNS_DOMAIN} {
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+	}
+	@public {
+		path_regexp "^/(healthz|dns-query/[A-Za-z0-9_-]{32,256})$"
+	}
+	handle @public {
+		reverse_proxy cleardns:8053
+	}
+	handle {
+		respond 404
+	}
+}
